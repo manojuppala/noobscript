@@ -1,6 +1,6 @@
 {
   "name": "noobscript",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A beginner-friendly programming language that compiles to JavaScript - Teach programming concepts, not syntax",
   "type": "module",
   "main": "src/index.js",

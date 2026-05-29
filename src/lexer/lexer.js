@@ -162,19 +162,37 @@ export class Lexer {
 
     switch (char) {
       case '+':
-        type = TokenType.PLUS;
-        value = '+';
         this.advance();
+        if (this.position < this.input.length && this.input[this.position] === '+') {
+          type = TokenType.INCREMENT;
+          value = '++';
+          this.advance();
+        } else {
+          type = TokenType.PLUS;
+          value = '+';
+        }
         break;
       case '-':
-        type = TokenType.MINUS;
-        value = '-';
         this.advance();
+        if (this.position < this.input.length && this.input[this.position] === '-') {
+          type = TokenType.DECREMENT;
+          value = '--';
+          this.advance();
+        } else {
+          type = TokenType.MINUS;
+          value = '-';
+        }
         break;
       case '*':
-        type = TokenType.MULTIPLY;
-        value = '*';
         this.advance();
+        if (this.position < this.input.length && this.input[this.position] === '*') {
+          type = TokenType.POWER;
+          value = '**';
+          this.advance();
+        } else {
+          type = TokenType.MULTIPLY;
+          value = '*';
+        }
         break;
       case '/':
         type = TokenType.DIVIDE;
@@ -268,9 +286,15 @@ export class Lexer {
         this.advance();
         break;
       case '.':
-        type = TokenType.DOT;
-        value = '.';
         this.advance();
+        if (this.position < this.input.length && this.input[this.position] === '.') {
+          type = TokenType.RANGE;
+          value = '..';
+          this.advance();
+        } else {
+          type = TokenType.DOT;
+          value = '.';
+        }
         break;
       default:
         type = TokenType.UNKNOWN;

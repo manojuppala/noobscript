@@ -1,0 +1,72 @@
+# Modulo Operator Examples
+# The % operator gives the remainder after division
+
+print "=== Modulo Operator Demo ==="
+print ""
+
+# Even or odd
+print "Even or Odd Check:"
+for num from 1 to 10
+  remainder = num % 2
+  if remainder == 0
+    print num + " is even"
+  otherwise
+    print num + " is odd"
+  end
+end
+print ""
+
+# Multiples of 3
+print "Multiples of 3 (1-20):"
+for n from 1 to 20
+  if n % 3 == 0
+    print n + " is a multiple of 3"
+  end
+end
+print ""
+
+# Multiples of 5
+print "Multiples of 5 (1-30):"
+for i from 1 to 30
+  if i % 5 == 0
+    print i
+  end
+end
+print ""
+
+# Every third number
+print "Every third number (1-20):"
+for j from 1 to 20
+  if j % 3 == 0
+    print j
+  end
+end
+print ""
+
+# Divisibility test
+print "Divisibility Tests:"
+number = 24
+
+if number % 2 == 0
+  print number + " is divisible by 2"
+end
+
+if number % 3 == 0
+  print number + " is divisible by 3"
+end
+
+if number % 4 == 0
+  print number + " is divisible by 4"
+end
+
+if number % 6 == 0
+  print number + " is divisible by 6"
+end
+print ""
+
+# Find remainders
+print "Remainders when dividing by 7:"
+for val from 1 to 15
+  rem = val % 7
+  print val + " % 7 = " + rem
+end

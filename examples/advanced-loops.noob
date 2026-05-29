@@ -1,0 +1,65 @@
+# Advanced Loop Examples
+# Combining loops with new features
+
+print "=== Advanced Loops Demo ==="
+print ""
+
+# Nested loops with power
+print "Multiplication Table (1-5):"
+for x from 1 to 5
+  for y from 1 to 5
+    product = x * y
+    print x + " x " + y + " = " + product
+  end
+  print ""
+end
+
+# Loop with increment
+print "Count by 2s using increment:"
+num = 0
+repeat 10 times
+  print num
+  num++
+  num++
+end
+print ""
+
+# Countdown with decrement
+print "Countdown from 10:"
+count = 10
+repeat 10 times
+  print count
+  count--
+end
+print "Liftoff!"
+print ""
+
+# Powers in a loop
+print "Perfect Squares (1-10):"
+for n from 1 to 10
+  square = n ** 2
+  print n + "² = " + square
+end
+print ""
+
+# Skip pattern with modulo
+print "Every 3rd number (1-20):"
+for i from 1 to 20
+  if i % 3 == 0
+    print i
+  end
+end
+print ""
+
+# Complex condition in loop
+print "Special Numbers (1-30):"
+for val from 1 to 30
+  # Check if divisible by both 3 and 5
+  if val % 3 == 0 and val % 5 == 0
+    print val + " - divisible by both 3 and 5"
+  elseif val % 3 == 0
+    print val + " - divisible by 3"
+  elseif val % 5 == 0
+    print val + " - divisible by 5"
+  end
+end

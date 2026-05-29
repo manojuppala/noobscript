@@ -1,0 +1,89 @@
+# ElseIf Chains
+# Handle multiple conditions elegantly
+
+print "=== ElseIf Demo ==="
+print ""
+
+# Grade calculator
+print "Grade Calculator:"
+score = 85
+
+if score >= 90
+  print "Grade: A - Excellent!"
+elseif score >= 80
+  print "Grade: B - Good job!"
+elseif score >= 70
+  print "Grade: C - Passing"
+elseif score >= 60
+  print "Grade: D - Needs improvement"
+otherwise
+  print "Grade: F - Failed"
+end
+print ""
+
+# Temperature ranges
+print "Temperature Guide:"
+temp = 75
+
+if temp < 32
+  print "Freezing - Bundle up!"
+elseif temp < 50
+  print "Cold - Wear a jacket"
+elseif temp < 70
+  print "Cool - Light jacket recommended"
+elseif temp < 85
+  print "Warm - Perfect weather!"
+otherwise
+  print "Hot - Stay hydrated!"
+end
+print ""
+
+# Age categories
+print "Age Category:"
+age = 25
+
+if age < 13
+  print "Child"
+elseif age < 20
+  print "Teenager"
+elseif age < 30
+  print "Young Adult"
+elseif age < 60
+  print "Adult"
+otherwise
+  print "Senior"
+end
+print ""
+
+# Traffic light
+print "Traffic Light:"
+light = "yellow"
+
+if light == "red"
+  print "STOP!"
+elseif light == "yellow"
+  print "SLOW DOWN"
+elseif light == "green"
+  print "GO"
+otherwise
+  print "Light malfunction!"
+end
+print ""
+
+# Number ranges
+print "Number Classification:"
+number = 42
+
+if number < 0
+  print "Negative number"
+elseif number == 0
+  print "Zero"
+elseif number < 10
+  print "Single digit"
+elseif number < 100
+  print "Two digits"
+elseif number < 1000
+  print "Three digits"
+otherwise
+  print "Large number"
+end

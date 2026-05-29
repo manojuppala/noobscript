@@ -317,6 +317,15 @@ difference = 10 - 5
 product = 10 * 5
 quotient = 10 / 5
 remainder = 10 % 3
+power = 2 ** 3      # Exponentiation (v1.1.0)
+```
+
+**Increment/Decrement (v1.1.0):**
+
+```noobscript
+counter = 5
+counter++    # Increment (now 6)
+counter--    # Decrement (now 5)
 ```
 
 **Comparison:**
@@ -362,11 +371,27 @@ print "Hello"  # Comment after code
 
 ### Conditionals
 
+**Basic If/Otherwise:**
+
 ```noobscript
 if age > 18
   print "Adult"
 otherwise
   print "Child"
+end
+```
+
+**ElseIf Chains (v1.1.0):**
+
+```noobscript
+if score >= 90
+  print "Grade: A"
+elseif score >= 80
+  print "Grade: B"
+elseif score >= 70
+  print "Grade: C"
+otherwise
+  print "Grade: F"
 end
 ```
 
@@ -652,7 +677,7 @@ noob help
 
 ## Examples
 
-The `examples/` directory contains 16 working examples demonstrating all features:
+The `examples/` directory contains 22+ working examples demonstrating all features:
 
 **Basic Examples:**
 
@@ -673,6 +698,15 @@ The `examples/` directory contains 16 working examples demonstrating all feature
 - `while-loop.noob` - While loops
 - `break-continue.noob` - Loop control
 
+**New Features (v1.1.0):**
+
+- `power-operator.noob` - Exponentiation with `**`
+- `increment-decrement.noob` - `++` and `--` operators
+- `elseif.noob` - Multiple condition chains
+- `modulo.noob` - Remainder operations with `%`
+- `advanced-loops.noob` - Combining new features
+- `new-features.noob` - All new features demo
+
 **Practical Examples:**
 
 - `calculator.noob` - Simple calculator
@@ -682,9 +716,9 @@ The `examples/` directory contains 16 working examples demonstrating all feature
 **Run any example:**
 
 ```bash
+noob run examples/power-operator.noob
+noob run examples/elseif.noob
 noob run examples/fizzbuzz.noob
-noob run examples/calculator.noob
-noob run examples/complete-showcase.noob
 ```
 
 ## Project Structure

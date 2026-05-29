@@ -45,6 +45,13 @@ export const TokenType = {
   WHILE: 'WHILE',
   DO: 'DO',
   UNTIL: 'UNTIL',
+  INPUT: 'INPUT',
+  RANGE: 'RANGE',
+  LENGTH: 'LENGTH',
+  PUSH: 'PUSH',
+  POP: 'POP',
+  UPPERCASE: 'UPPERCASE',
+  LOWERCASE: 'LOWERCASE',
 
   // Operators
   PLUS: 'PLUS',
@@ -52,7 +59,10 @@ export const TokenType = {
   MULTIPLY: 'MULTIPLY',
   DIVIDE: 'DIVIDE',
   MODULO: 'MODULO',
+  POWER: 'POWER',
   ASSIGN: 'ASSIGN',
+  INCREMENT: 'INCREMENT',
+  DECREMENT: 'DECREMENT',
   GREATER: 'GREATER',
   LESS: 'LESS',
   GREATER_EQUAL: 'GREATER_EQUAL',
@@ -131,6 +141,13 @@ export const KEYWORDS = new Map([
   ['while', TokenType.WHILE],
   ['do', TokenType.DO],
   ['until', TokenType.UNTIL],
+  ['input', TokenType.INPUT],
+  ['range', TokenType.RANGE],
+  ['length', TokenType.LENGTH],
+  ['push', TokenType.PUSH],
+  ['pop', TokenType.POP],
+  ['uppercase', TokenType.UPPERCASE],
+  ['lowercase', TokenType.LOWERCASE],
 ]);
 
 /**

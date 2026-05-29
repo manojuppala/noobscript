@@ -76,9 +76,27 @@ export class Parser {
         return this.parseMatchStatement();
       case TokenType.PRINT:
         return this.parsePrintStatement();
+      case TokenType.INPUT:
+        return this.parseInputStatement();
       default:
         return this.parseExpressionStatement();
     }
+  }
+
+  parseInputStatement() {
+    const start = this.peek();
+    this.consume(TokenType.INPUT);
+
+    const prompt = this.parseExpression();
+
+    return {
+      type: 'InputStatement',
+      prompt,
+      start: start.start,
+      end: this.previous().end,
+      line: start.line,
+      column: start.column,
+    };
   }
 
   parseVariableDeclaration(constant) {
@@ -212,58 +230,57 @@ export class Parser {
 
     let alternate = null;
 
-    // Handle elseif chains
-    if (this.match(TokenType.ELSEIF)) {
+    // Handle elseif chains - convert to nested if statements
+    while (this.match(TokenType.ELSEIF)) {
+      const elseifStart = this.previous();
       const elseifCondition = this.parseCondition();
       this.skipNewlines();
       const elseifBody = this.parseBlock();
 
-      // Create nested if for elseif
-      alternate = [{
+      // Create a new if statement for the elseif
+      const elseifNode = {
         type: 'IfStatement',
         condition: elseifCondition,
         consequent: elseifBody,
         alternate: null,
-        start: start.start,
+        start: elseifStart.start,
         end: this.previous().end,
-        line: start.line,
-        column: start.column,
-      }];
+        line: elseifStart.line,
+        column: elseifStart.column,
+      };
 
-      // Check for more elseifs or otherwise
-      while (this.check(TokenType.ELSEIF)) {
-        this.consume(TokenType.ELSEIF);
-        const nestedCondition = this.parseCondition();
-        this.skipNewlines();
-        const nestedBody = this.parseBlock();
-
-        alternate[0].alternate = [{
-          type: 'IfStatement',
-          condition: nestedCondition,
-          consequent: nestedBody,
-          alternate: null,
-          start: start.start,
-          end: this.previous().end,
-          line: start.line,
-          column: start.column,
-        }];
-        alternate = alternate[0].alternate;
-      }
-
-      // Final otherwise clause
-      if (this.match(TokenType.OTHERWISE)) {
-        this.skipNewlines();
-        if (Array.isArray(alternate) && alternate.length > 0) {
-          alternate[0].alternate = this.parseBlock();
+      // If alternate is already set, it's part of a chain
+      if (alternate === null) {
+        alternate = [elseifNode];
+      } else {
+        // Find the last node in the chain and set its alternate
+        let current = alternate;
+        while (Array.isArray(current) && current.length > 0 && current[0].alternate) {
+          current = current[0].alternate;
+        }
+        if (Array.isArray(current) && current.length > 0) {
+          current[0].alternate = [elseifNode];
         }
       }
+    }
 
-      // Reset alternate to the first nested if
-      const temp = consequent;
-      alternate = temp;
-    } else if (this.match(TokenType.OTHERWISE)) {
+    // Handle final otherwise
+    if (this.match(TokenType.OTHERWISE)) {
       this.skipNewlines();
-      alternate = this.parseBlock();
+      const otherwiseBody = this.parseBlock();
+
+      if (alternate === null) {
+        alternate = otherwiseBody;
+      } else {
+        // Find the last node in the chain and set its alternate
+        let current = alternate;
+        while (Array.isArray(current) && current.length > 0 && current[0].alternate) {
+          current = current[0].alternate;
+        }
+        if (Array.isArray(current) && current.length > 0) {
+          current[0].alternate = otherwiseBody;
+        }
+      }
     }
 
     this.consume(TokenType.END);
@@ -544,6 +561,7 @@ export class Parser {
 
     while (!this.check(TokenType.END) &&
            !this.check(TokenType.OTHERWISE) &&
+           !this.check(TokenType.ELSEIF) &&
            !this.check(TokenType.CATCH) &&
            !this.check(TokenType.CASE) &&
            !this.check(TokenType.DEFAULT) &&
@@ -551,6 +569,7 @@ export class Parser {
       this.skipNewlines();
       if (!this.check(TokenType.END) &&
           !this.check(TokenType.OTHERWISE) &&
+          !this.check(TokenType.ELSEIF) &&
           !this.check(TokenType.CATCH)) {
         statements.push(this.parseStatement());
       }
@@ -673,21 +692,32 @@ export class Parser {
   }
 
   parseMultiplicative() {
-    let left = this.parseUnary();
+    let left = this.parsePower();
 
     while (true) {
       if (this.match(TokenType.MULTIPLY)) {
-        const right = this.parseUnary();
+        const right = this.parsePower();
         left = this.makeBinaryExpression('*', left, right);
       } else if (this.match(TokenType.DIVIDE)) {
-        const right = this.parseUnary();
+        const right = this.parsePower();
         left = this.makeBinaryExpression('/', left, right);
       } else if (this.match(TokenType.MODULO)) {
-        const right = this.parseUnary();
+        const right = this.parsePower();
         left = this.makeBinaryExpression('%', left, right);
       } else {
         break;
       }
+    }
+
+    return left;
+  }
+
+  parsePower() {
+    let left = this.parseUnary();
+
+    while (this.match(TokenType.POWER)) {
+      const right = this.parseUnary();
+      left = this.makeBinaryExpression('**', left, right);
     }
 
     return left;
@@ -762,6 +792,30 @@ export class Parser {
           object: expr,
           property: { type: 'Identifier', name: property.value },
           computed: false,
+          start: expr.start,
+          end: this.previous().end,
+          line: expr.line,
+          column: expr.column,
+        };
+      } else if (this.match(TokenType.INCREMENT)) {
+        // Postfix increment
+        expr = {
+          type: 'UpdateExpression',
+          operator: '++',
+          argument: expr,
+          prefix: false,
+          start: expr.start,
+          end: this.previous().end,
+          line: expr.line,
+          column: expr.column,
+        };
+      } else if (this.match(TokenType.DECREMENT)) {
+        // Postfix decrement
+        expr = {
+          type: 'UpdateExpression',
+          operator: '--',
+          argument: expr,
+          prefix: false,
           start: expr.start,
           end: this.previous().end,
           line: expr.line,

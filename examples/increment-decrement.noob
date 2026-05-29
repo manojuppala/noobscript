@@ -1,0 +1,63 @@
+# Increment and Decrement Operators
+# ++ adds 1, -- subtracts 1
+
+print "=== Increment/Decrement Demo ==="
+print ""
+
+# Basic increment
+print "Basic Increment:"
+counter = 0
+print "Start: " + counter  # 0
+counter++
+print "After ++: " + counter  # 1
+counter++
+print "After ++: " + counter  # 2
+counter++
+print "After ++: " + counter  # 3
+print ""
+
+# Basic decrement
+print "Basic Decrement:"
+countdown = 10
+print "Start: " + countdown  # 10
+countdown--
+print "After --: " + countdown  # 9
+countdown--
+print "After --: " + countdown  # 8
+countdown--
+print "After --: " + countdown  # 7
+print ""
+
+# Using in loops
+print "Counting up with ++:"
+i = 1
+repeat 5 times
+  print i
+  i++
+end
+print ""
+
+print "Counting down with --:"
+j = 5
+repeat 5 times
+  print j
+  j--
+end
+print ""
+
+# Practical example: simple counter
+print "Building a counter:"
+clicks = 0
+print "Clicks: " + clicks
+
+print "Click!"
+clicks++
+print "Clicks: " + clicks
+
+print "Click!"
+clicks++
+print "Clicks: " + clicks
+
+print "Click!"
+clicks++
+print "Clicks: " + clicks

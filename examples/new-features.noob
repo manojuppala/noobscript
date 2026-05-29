@@ -1,0 +1,86 @@
+# NoobScript New Features Demo
+
+print "=== New Features Demo ==="
+print ""
+
+# 1. Power Operator (**)
+print "1. Power Operator:"
+power1 = 2 ** 3
+print power1  # 8
+
+power2 = 5 ** 2
+print power2  # 25
+print ""
+
+# 2. Increment and Decrement
+print "2. Increment/Decrement:"
+counter = 5
+print counter  # 5
+counter++
+print counter  # 6
+counter--
+print counter  # 5
+print ""
+
+# 3. ElseIf chains
+print "3. ElseIf Chains:"
+score = 85
+
+if score >= 90
+  print "Grade: A"
+elseif score >= 80
+  print "Grade: B"
+elseif score >= 70
+  print "Grade: C"
+otherwise
+  print "Grade: F"
+end
+print ""
+
+# 4. Range Operator (..)
+print "4. Range Operator:"
+print "Range 1..5:"
+for i from 1 to 5
+  print i
+end
+print ""
+
+# 5. Modulo operator for even/odd
+print "5. Even/Odd Check:"
+for num from 1 to 10
+  remainder = num % 2
+  if remainder == 0
+    print num + " is even"
+  otherwise
+    print num + " is odd"
+  end
+end
+print ""
+
+# 6. Power calculations
+print "6. Power Calculations:"
+print "Powers of 2:"
+for j from 1 to 5
+  powerOfTwo = 2 ** j
+  print "2^" + j + " = " + powerOfTwo
+end
+print ""
+
+# 7. Nested conditions with elseif
+print "7. Complex Conditions:"
+temperature = 75
+
+if temperature < 32
+  print "Freezing"
+elseif temperature < 50
+  print "Cold"
+elseif temperature < 70
+  print "Cool"
+elseif temperature < 85
+  print "Warm"
+otherwise
+  print "Hot"
+end
+print ""
+
+print "=== All New Features Demonstrated ==="

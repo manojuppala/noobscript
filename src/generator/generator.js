@@ -43,9 +43,16 @@ export class Generator {
         return `${this.getIndent()}break;`;
       case 'ContinueStatement':
         return `${this.getIndent()}continue;`;
+      case 'InputStatement':
+        return this.generateInputStatement(node);
       default:
         throw new Error(`Unknown statement type: ${node.type}`);
     }
+  }
+
+  generateInputStatement(node) {
+    const prompt = this.generateExpression(node.prompt);
+    return `${this.getIndent()}prompt(${prompt});`;
   }
 
   generateVariableDeclaration(node) {
@@ -232,6 +239,12 @@ export class Generator {
         return `${this.generateExpression(node.left)} ${node.operator} ${this.generateExpression(node.right)}`;
       case 'UnaryExpression':
         return `${node.operator}${this.generateExpression(node.argument)}`;
+      case 'UpdateExpression':
+        if (node.prefix) {
+          return `${node.operator}${this.generateExpression(node.argument)}`;
+        } else {
+          return `${this.generateExpression(node.argument)}${node.operator}`;
+        }
       case 'CallExpression':
         return this.generateCallExpression(node);
       case 'MemberExpression':
