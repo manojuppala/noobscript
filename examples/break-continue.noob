@@ -1,0 +1,29 @@
+# Break and continue examples
+
+print "Using break to exit loop early:"
+for i from 1 to 10
+  if i == 5
+    print "Breaking at 5"
+    break
+  end
+  print i
+end
+
+print ""
+print "Using continue to skip even numbers:"
+for num from 1 to 10
+  if num % 2 == 0
+    continue
+  end
+  print num
+end
+
+print ""
+print "Finding first multiple of 7 greater than 20:"
+for n from 21 to 100
+  if n % 7 == 0
+    print "Found:"
+    print n
+    break
+  end
+end

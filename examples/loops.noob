@@ -1,0 +1,20 @@
+# Loop examples
+
+# Repeat loop
+print "Repeat loop:"
+repeat 3 times
+  print "Hello"
+end
+
+# Range loop
+print "Range loop:"
+for number from 1 to 5
+  print number
+end
+
+# Collection loop
+print "Collection loop:"
+fruits = ["apple", "banana", "orange"]
+for fruit in fruits
+  print fruit
+end

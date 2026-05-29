@@ -1,0 +1,45 @@
+# Object examples
+
+# Create an object
+person = {
+  name: "Alice",
+  age: 30,
+  city: "New York"
+}
+
+print "Person object:"
+print person
+
+# Access properties
+print "Name:"
+print person.name
+
+print "Age:"
+print person.age
+
+# Nested objects
+user = {
+  id: 1,
+  profile: {
+    username: "alice123",
+    email: "alice@example.com"
+  },
+  active: true
+}
+
+print "User:"
+print user
+
+print "Username:"
+print user.profile.username
+
+# Object with different types
+data = {
+  count: 42,
+  message: "Hello",
+  enabled: true,
+  value: null
+}
+
+print "Data object:"
+print data

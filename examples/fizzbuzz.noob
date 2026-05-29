@@ -1,0 +1,22 @@
+# FizzBuzz example
+
+function fizzbuzz(n)
+  for i from 1 to n
+    if i % 15 == 0
+      print "FizzBuzz"
+    otherwise
+      if i % 3 == 0
+        print "Fizz"
+      otherwise
+        if i % 5 == 0
+          print "Buzz"
+        otherwise
+          print i
+        end
+      end
+    end
+  end
+end
+
+print "FizzBuzz from 1 to 20:"
+fizzbuzz(20)

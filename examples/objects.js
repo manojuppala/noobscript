@@ -1,0 +1,15 @@
+let person = { name: "Alice", age: 30, city: "New York" };
+console.log("Person object:");
+console.log(person);
+console.log("Name:");
+console.log(person.name);
+console.log("Age:");
+console.log(person.age);
+let user = { id: 1, profile: { username: "alice123", email: "alice@example.com" }, active: true };
+console.log("User:");
+console.log(user);
+console.log("Username:");
+console.log(user.profile.username);
+let data = { count: 42, message: "Hello", enabled: true, value: null };
+console.log("Data object:");
+console.log(data);

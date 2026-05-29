@@ -1,0 +1,163 @@
+# Complete NoobScript Feature Showcase
+# Demonstrates ALL implemented features
+
+print "=== NoobScript Complete Feature Showcase ==="
+print ""
+
+# 1. Variables, Constants, and Types
+print "1. Variables and Literals:"
+name = "NoobScript"
+version = 2.0
+constant PI = 3.14159
+isActive = true
+value = null
+
+print name
+print version
+print PI
+print isActive
+print value
+print ""
+
+# 2. Objects
+print "2. Objects:"
+person = {
+  name: "Alice",
+  age: 25,
+  active: true
+}
+print person
+print person.name
+print ""
+
+# 3. Arrays
+print "3. Arrays:"
+colors = ["red", "green", "blue"]
+print colors
+print colors[0]
+print ""
+
+# 4. Conditionals
+print "4. Conditionals:"
+score = 85
+if score >= 90
+  print "Grade: A"
+otherwise
+  if score >= 80
+    print "Grade: B"
+  otherwise
+    print "Grade: C"
+  end
+end
+print ""
+
+# 5. For loops
+print "5. For Loops:"
+for i from 1 to 3
+  print i
+end
+print ""
+
+# 6. For-in loops
+print "6. For-in Loops:"
+for color in colors
+  print color
+end
+print ""
+
+# 7. Repeat loops
+print "7. Repeat Loops:"
+repeat 3 times
+  print i
+end
+print ""
+
+# 8. Break
+print "8. Break Statement:"
+for n from 1 to 10
+  if n == 5
+    break
+  end
+  print n
+end
+print ""
+
+# 9. Continue
+print "9. Continue Statement:"
+for num from 1 to 5
+  if num == 3
+    continue
+  end
+  print num
+end
+print ""
+
+# 10. Functions
+print "10. Functions:"
+function greet(name)
+  return "Hello, " + name
+end
+
+message = greet("World")
+print message
+print ""
+
+# 11. Match/Case
+print "11. Match/Case:"
+status = "success"
+match status
+  case "loading"
+    print "Loading..."
+  case "success"
+    print "Success!"
+  default
+    print "Unknown"
+end
+print ""
+
+# 12. Classes
+print "12. Classes:"
+class Animal
+  function speak()
+    print "Generic sound"
+  end
+end
+
+class Dog extends Animal
+  function speak()
+    print "Woof!"
+  end
+end
+print ""
+
+# 13. Type Annotations
+print "13. Type Annotations:"
+username: text = "alice"
+age: number = 30
+print username
+print age
+print ""
+
+# 14. Booleans and Null
+print "14. Booleans and Null:"
+enabled = true
+disabled = false
+empty = null
+notSet = undefined
+
+print enabled
+print disabled
+print empty
+print notSet
+print ""
+
+# 15. Async Functions (compiles but doesn't run in this demo)
+print "15. Async Functions - Compiles Successfully"
+async function fetchData()
+  data = await getData()
+  return data
+end
+print ""
+
+print "=== All Features Demonstrated! ===" 
+print "Total Features: 15+"

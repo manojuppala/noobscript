@@ -1,0 +1,38 @@
+# Simple calculator
+
+function add(a, b)
+  return a + b
+end
+
+function subtract(a, b)
+  return a - b
+end
+
+function multiply(a, b)
+  return a * b
+end
+
+function divide(a, b)
+  if b == 0
+    print "Error: Cannot divide by zero"
+    return 0
+  otherwise
+    return a / b
+  end
+end
+
+# Test the calculator
+print "Addition: 5 + 3 ="
+print add(5, 3)
+
+print "Subtraction: 10 - 4 ="
+print subtract(10, 4)
+
+print "Multiplication: 6 * 7 ="
+print multiply(6, 7)
+
+print "Division: 20 / 4 ="
+print divide(20, 4)
+
+print "Division by zero: 10 / 0 ="
+print divide(10, 0)

@@ -1,0 +1,24 @@
+# Array examples
+
+# Create arrays
+numbers = [1, 2, 3, 4, 5]
+fruits = ["apple", "banana", "orange"]
+mixed = [1, "hello", 3.14]
+
+# Access elements
+print "First number:"
+print numbers[0]
+
+print "Second fruit:"
+print fruits[1]
+
+# Loop through arrays
+print "All numbers:"
+for num in numbers
+  print num
+end
+
+print "All fruits:"
+for fruit in fruits
+  print fruit
+end

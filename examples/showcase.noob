@@ -1,0 +1,140 @@
+# NoobScript Feature Showcase
+# This file demonstrates all working features
+
+print "=== NoobScript Feature Showcase ==="
+print ""
+
+# 1. Variables and Constants
+print "1. Variables and Constants:"
+name = "NoobScript"
+version = 1.0
+constant AUTHOR = "Community"
+
+print "Language: " + name
+print version
+print "By: " + AUTHOR
+print ""
+
+# 2. Type Annotations (optional)
+print "2. Type Annotations:"
+greeting: text = "Hello, World!"
+count: number = 42
+print greeting
+print count
+print ""
+
+# 3. Arrays
+print "3. Arrays:"
+numbers = [1, 2, 3, 4, 5]
+print "First number:"
+print numbers[0]
+print "Third number:"
+print numbers[2]
+print ""
+
+# 4. Conditionals
+print "4. Conditionals:"
+age = 25
+if age > 18
+  print "Adult"
+otherwise
+  print "Minor"
+end
+print ""
+
+# 5. Loops - Repeat
+print "5. Repeat Loop:"
+repeat 3 times
+  print i
+end
+print ""
+
+# 6. Loops - Range
+print "6. Range Loop:"
+for num from 1 to 3
+  print num
+end
+print ""
+
+# 7. Loops - Collection
+print "7. Collection Loop:"
+colors = ["red", "green", "blue"]
+for color in colors
+  print color
+end
+print ""
+
+# 8. Functions
+print "8. Functions:"
+function square(n)
+  return n * n
+end
+
+result = square(5)
+print "5 squared ="
+print result
+print ""
+
+# 9. Functions with multiple params
+print "9. Multiple Parameters:"
+function add(a, b)
+  return a + b
+end
+
+sum = add(10, 15)
+print "10 + 15 ="
+print sum
+print ""
+
+# 10. Match/Case Pattern Matching
+print "10. Pattern Matching:"
+status = "success"
+
+match status
+  case "loading"
+    print "Please wait..."
+  case "success"
+    print "Operation completed!"
+  case "error"
+    print "Something went wrong"
+  default
+    print "Unknown status"
+end
+print ""
+
+# 11. Math Operations
+print "11. Math Operations:"
+x = 10
+y = 3
+print "10 + 3 ="
+print x + y
+print "10 - 3 ="
+print x - y
+print "10 * 3 ="
+print x * y
+print ""
+
+# 12. Comparisons
+print "12. Comparisons:"
+a = 10
+b = 20
+
+if a < b
+  print "10 is less than 20"
+end
+
+if b > a
+  print "20 is greater than 10"
+end
+print ""
+
+# 13. Natural Language Comparisons
+print "13. Natural Language:"
+score = 95
+
+if score is greater than 90
+  print "Excellent score!"
+end
+print ""
+
+print "=== All Features Working! ==="

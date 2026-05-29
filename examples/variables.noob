@@ -1,0 +1,8 @@
+# Variables example
+name = "Alice"
+age = 25
+constant PI = 3.14
+
+print name
+print age
+print PI

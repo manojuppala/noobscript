@@ -1,0 +1,23 @@
+# Class examples
+
+class Animal
+  function speak()
+    print "Some sound"
+  end
+end
+
+class Dog extends Animal
+  function speak()
+    print "Woof!"
+  end
+
+  function wagTail()
+    print "Wagging tail..."
+  end
+end
+
+class Cat extends Animal
+  function speak()
+    print "Meow!"
+  end
+end

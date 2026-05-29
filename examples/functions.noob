@@ -1,0 +1,15 @@
+# Function examples
+
+function greet(name)
+  print "Hello " + name
+end
+
+function add(a, b)
+  return a + b
+end
+
+# Call functions
+greet("World")
+
+result = add(5, 3)
+print result

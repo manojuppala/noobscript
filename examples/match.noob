@@ -1,0 +1,32 @@
+# Pattern matching example
+
+status = "success"
+
+print "Checking status with match:"
+
+match status
+  case "loading"
+    print "Loading..."
+  case "success"
+    print "Done!"
+  case "error"
+    print "Failed!"
+  default
+    print "Unknown status"
+end
+
+# Another example
+grade = 85
+
+print "Determining letter grade:"
+
+match grade
+  case 90
+    print "A"
+  case 80
+    print "B"
+  case 70
+    print "C"
+  default
+    print "Other grade"
+end

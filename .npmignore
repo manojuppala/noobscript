@@ -1,0 +1,38 @@
+# Test files
+test.js
+test-*.js
+
+# Development files
+*.log
+.DS_Store
+.vscode/
+.idea/
+.env
+
+# Documentation that's not needed in npm package
+FINAL_SUMMARY.md
+IMPLEMENTATION_CHECKLIST.md
+NEW_FEATURES.md
+PROJECT_STATUS.md
+QUICKSTART.md
+prompt.md
+claude.md
+PUBLISHING.md
+PUBLISH_TO_NPM.md
+NPM_PUBLISH_NOW.md
+
+# Git
+.git/
+.gitignore
+
+# Examples - users can get from GitHub
+examples/
+
+# Generated files
+examples/*.js
+
+# Old packages directory
+packages/
+
+# Node modules
+node_modules/

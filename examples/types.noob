@@ -1,0 +1,17 @@
+# Type annotations example
+# Note: Type annotations are optional and not enforced, just for documentation
+
+name: text = "Alice"
+age: number = 25
+height: number = 5.6
+
+print "Name: " + name
+print age
+print height
+
+# Type annotations in function parameters
+function greet(person: text)
+  print "Hello, " + person
+end
+
+greet("Bob")

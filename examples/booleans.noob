@@ -1,0 +1,45 @@
+# Boolean and null examples
+
+# Boolean literals
+isActive = true
+isComplete = false
+
+print "Active:"
+print isActive
+
+print "Complete:"
+print isComplete
+
+# Using booleans in conditions
+if isActive
+  print "System is active"
+end
+
+if isComplete == false
+  print "Still in progress"
+end
+
+# Null and undefined
+value1 = null
+value2 = undefined
+
+print "Null value:"
+print value1
+
+print "Undefined value:"
+print value2
+
+# Logical operations
+hasPermission = true
+isLoggedIn = true
+
+if hasPermission and isLoggedIn
+  print "Access granted"
+end
+
+canEdit = false
+canView = true
+
+if canEdit or canView
+  print "Can at least view"
+end
